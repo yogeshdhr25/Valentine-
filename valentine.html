@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Harshada ❤️ Yogesh</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(135deg,#ffe6eb,#ffd1dc);
+      overflow-x: hidden;
+    }
+
+    h1 { color: #d6336c; margin-top: 40px; }
+    h2 { color: #c2185b; }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn { background-color: #6c757d; color: white; position: absolute; }
+
+    #photos { display: none; margin-top: 20px; }
+
+    img {
+      width: 220px;
+      margin: 8px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      color: #ff4d6d;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Harshada, will you be my Valentine? ❤️</h1>
+<h3>— Yogesh</h3>
+
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 😅</button>
+
+<div id="photos">
+  <h2>Thank you for being with me, meri Madhubala ❤️</h2>
+  <p>You make my world brighter every single day.</p>
+
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+  <img src="photo4.jpg">
+  <img src="photo5.jpg">
+  <img src="photo6.jpg">
+  <img src="photo7.jpg">
+</div>
+
+<!-- Hidden YouTube music player (female cover Madhubala) -->
+<div id="player" style="display:none;">
+  <iframe width="0" height="0"
+    src="https://www.youtube.com/embed/0A1dHk3x8KQ?autoplay=1&loop=1&playlist=0A1dHk3x8KQ"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", function() {
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+  });
+
+  document.getElementById("yesBtn").addEventListener("click", function() {
+    document.getElementById("photos").style.display = "block";
+    document.getElementById("player").style.display = "block";
+    createHearts();
+  });
+
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
